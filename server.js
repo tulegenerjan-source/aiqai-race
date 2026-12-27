@@ -36,7 +36,7 @@ function sendState() {
 }
 
 function isHost(socket) {
-  return socket.handshake.auth?.hostKey === HOST_KEY;
+ return socket.handshake.auth?.hostPassword === HOST_PASSWORD;
 }
 
 function finishRace() {
