@@ -57,7 +57,15 @@ function finishRace() {
 
   sendState();
 }
+io.use((socket, next) => {
+  const password = socket.handshake.auth?.hostPassword;
 
+  if (password && password !== HOST_PASSWORD) {
+    return next(new Error("Құпиясөз қате!"));
+  }
+
+  next();
+});
 io.on("connection", socket => {
   console.log("Қосылды:", socket.id);
 
