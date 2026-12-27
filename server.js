@@ -9,7 +9,7 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 const PORT = process.env.PORT || 3000;
-const HOST_KEY = "266race";
+const HOST_PASSWORD = process.env.HOST_PASSWORD;
 const MAX_PLAYERS = 100;
 
 app.use(express.static(path.join(__dirname, "public")));
