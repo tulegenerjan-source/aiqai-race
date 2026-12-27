@@ -75,7 +75,20 @@ small{color:#c0d2e2}
 <script>
 const params=new URLSearchParams(location.search);
 const isHost=params.has("host");
-const socket=io({auth:isHost?{hostKey:params.get("host")||"266race"}:{}});
+let hostPassword = "";
+
+if (isHost) {
+  hostPassword = prompt("Жүргізуші құпиясөзін енгізіңіз:") || "";
+
+  if (!hostPassword) {
+    alert("Құпиясөз енгізілмеді!");
+    location.replace(location.pathname);
+  }
+}
+
+const socket = io({
+  auth: isHost ? { hostPassword } : {}
+});
 const joinView=document.getElementById("joinView"),hostView=document.getElementById("hostView");
 if(isHost){
  hostView.style.display="block";
