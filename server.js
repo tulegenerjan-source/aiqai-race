@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 3000;
 const HOST_KEY = "266race";
 const MAX_PLAYERS = 100;
 
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, "public")));
 
 let players = [];
 let race = {
