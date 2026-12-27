@@ -81,7 +81,15 @@ if(isHost){
  hostView.style.display="block";
  const joinUrl=location.origin+location.pathname;
  document.getElementById("joinUrl").textContent=joinUrl;
- if(window.QRCode) QRCode.toCanvas(document.getElementById("qr"),joinUrl,{width:190,margin:1});
+ if (window.QRCode) {
+  document.getElementById("qr").innerHTML = "";
+  new QRCode(document.getElementById("qr"), {
+    text: joinUrl,
+    width: 190,
+    height: 190,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
 }else joinView.classList.remove("hidden");
 
 let joined=false, audioCtx, analyser, micStream, micLoop=false;
